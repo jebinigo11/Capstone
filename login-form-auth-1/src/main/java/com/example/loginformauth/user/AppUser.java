@@ -12,10 +12,7 @@ import java.util.Collections;
 public class AppUser implements UserDetails {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-    @Column(name = "customer_code", unique = true)
+    @Column(name = "customer_code", length = 255)
     private String customerId;
 
     @Column(name = "customer_name")
@@ -25,15 +22,25 @@ public class AppUser implements UserDetails {
     private String password;
 
     @Column(name = "is_active")
-    private boolean enabled;
+    private Boolean isActive;
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
-    // Getters & Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    // New fields
+    @Column(name = "plan_name")
+    private String planName;
 
+    @Column(name = "phone")
+    private String phone;
+
+    @Column(name = "email")
+    private String email;
+
+    @Column(name = "account_type")
+    private String accountType;
+
+    // Getters & Setters
     public String getCustomerId() { return customerId; }
     public void setCustomerId(String customerId) { this.customerId = customerId; }
 
@@ -43,11 +50,23 @@ public class AppUser implements UserDetails {
     public String getPassword() { return password; }
     public void setPassword(String password) { this.password = password; }
 
-    public boolean isEnabled() { return enabled; }
-    public void setEnabled(boolean enabled) { this.enabled = enabled; }
+    public Boolean getIsActive() { return isActive; }
+    public void setIsActive(Boolean isActive) { this.isActive = isActive; }
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+
+    public String getPlanName() { return planName; }
+    public void setPlanName(String planName) { this.planName = planName; }
+
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getAccountType() { return accountType; }
+    public void setAccountType(String accountType) { this.accountType = accountType; }
 
     // UserDetails methods
     @Override
@@ -56,14 +75,17 @@ public class AppUser implements UserDetails {
     }
 
     @Override
-    public String getUsername() {
-        return customerId;
-    }
+    public String getUsername() { return customerId; }
 
     @Override
     public boolean isAccountNonExpired() { return true; }
+
     @Override
     public boolean isAccountNonLocked() { return true; }
+
     @Override
     public boolean isCredentialsNonExpired() { return true; }
+
+    @Override
+    public boolean isEnabled() { return isActive != null ? isActive : false; }
 }

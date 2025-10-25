@@ -27,7 +27,7 @@ public class SecurityConfig {
 
     @Bean
     public PasswordEncoder passwordEncoder() {
-        return NoOpPasswordEncoder.getInstance(); // plain-text
+        return NoOpPasswordEncoder.getInstance(); // plain-text (for demo only)
     }
 
     @Bean
@@ -51,7 +51,7 @@ public class SecurityConfig {
         return username -> adminService.findByName(username)
                 .map(admin -> User.builder()
                         .username(admin.getName())
-                        .password(admin.getPassword())  // plain-text
+                        .password(admin.getPassword())  // plain-text (demo)
                         .roles("ADMIN")
                         .build())
                 .orElseThrow(() -> new RuntimeException("Admin not found"));
@@ -62,18 +62,22 @@ public class SecurityConfig {
         return config.getAuthenticationManager();
     }
 
+    
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/login").permitAll()          // user login
-                .requestMatchers("/api/admin/login").permitAll()    // allow admin login without auth
-                .requestMatchers("/api/admin/register").permitAll() // allow admin register
-                .requestMatchers("/api/admin/**").hasRole("ADMIN")  // other admin endpoints require ADMIN role
+                .requestMatchers("/api/login").permitAll()
+                .requestMatchers("/api/profile/**").permitAll() 
+                .requestMatchers("/api/admin/login").permitAll()
+                .requestMatchers("/api/admin/register").permitAll()
+                .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .requestMatchers("/api/**").authenticated()
             )
-            .httpBasic(); // optional, keeps HTTP Basic for other secured endpoints
+            .httpBasic().disable()
+            .formLogin().disable();
+
         return http.build();
     }
 

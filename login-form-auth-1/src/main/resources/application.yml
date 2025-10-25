@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: login-form-auth-1
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/CAPSTONE_INTEGRATED_DATABASE
+    username: postgres
+    password: 1104
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  web:
+    resources:
+      static-locations: classpath:/static/
+
+server:
+  port: 8085
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
